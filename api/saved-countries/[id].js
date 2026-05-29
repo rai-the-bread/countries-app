@@ -1,18 +1,17 @@
-const { createClient } = require("@supabase/supabase-js");
+import { createClient } from "@supabase/supabase-js";
 
 const supabase = createClient(
   process.env.SUPABASE_URL,
   process.env.SUPABASE_ANON_KEY
 );
 
-module.exports = async (req, res) => {
+export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "DELETE, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
 
   if (req.method === "OPTIONS") return res.status(200).end();
 
-  // DELETE — remove a saved country by id
   if (req.method === "DELETE") {
     const { id } = req.query;
 
@@ -26,4 +25,4 @@ module.exports = async (req, res) => {
   }
 
   res.status(405).json({ error: "Method not allowed" });
-};
+}
