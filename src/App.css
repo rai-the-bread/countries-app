@@ -1,0 +1,180 @@
+/* ===== CSS VARIABLES (from style-guide.md) ===== */
+:root {
+  --dark-blue: hsl(209, 23%, 22%);       /* Dark mode elements */
+  --very-dark-blue-bg: hsl(207, 26%, 17%); /* Dark mode background */
+  --very-dark-blue-text: hsl(200, 15%, 8%); /* Light mode text */
+  --dark-gray: hsl(0, 0%, 52%);          /* Light mode input */
+  --very-light-gray: hsl(0, 0%, 98%);    /* Light mode bg */
+  --white: hsl(0, 0%, 100%);
+
+  --font-size-home: 14px;
+  --font-size-detail: 16px;
+  --font-weight-light: 300;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 800;
+}
+
+/* ===== GLOBAL RESET ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Nunito Sans", sans-serif;
+  font-size: var(--font-size-home);
+  background-color: var(--very-light-gray);
+  color: var(--very-dark-blue-text);
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ===== HEADER ===== */
+.header {
+  background-color: var(--white);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header__title {
+  font-size: 1.1rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--very-dark-blue-text);
+}
+
+.header__saved-link {
+  font-size: 0.9rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--very-dark-blue-text);
+  transition: opacity 0.2s;
+}
+
+.header__saved-link:hover {
+  opacity: 0.7;
+}
+
+/* ===== HOME PAGE ===== */
+.home {
+  padding: 2.5rem 3.5rem;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* Grid of country cards — 4 columns on desktop, fewer on smaller screens */
+.countries-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4rem 4.5rem;
+}
+
+/* ===== COUNTRY CARD ===== */
+.country-card {
+  background-color: var(--white);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.country-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Flag takes up the top half of the card */
+.country-card__flag {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+.country-card__info {
+  padding: 1.5rem 1.5rem 2.5rem;
+}
+
+.country-card__name {
+  font-size: 1.05rem;
+  font-weight: var(--font-weight-bold);
+  margin-bottom: 1rem;
+}
+
+.country-card__detail {
+  font-size: 0.875rem;
+  line-height: 1.8;
+  color: var(--very-dark-blue-text);
+}
+
+.country-card__label {
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ===== SAVED COUNTRIES & DETAIL PLACEHOLDER PAGES ===== */
+.saved-countries,
+.country-detail {
+  padding: 3rem;
+  text-align: center;
+}
+
+.saved-countries h2,
+.country-detail h2 {
+  font-size: 1.5rem;
+  font-weight: var(--font-weight-bold);
+  margin-bottom: 1rem;
+}
+
+/* ===== RESPONSIVE — TABLET (≤1024px) ===== */
+@media (max-width: 1024px) {
+  .countries-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+  }
+
+  .home {
+    padding: 2rem;
+  }
+}
+
+/* ===== RESPONSIVE — LARGE MOBILE (≤768px) ===== */
+@media (max-width: 768px) {
+  .countries-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
+  .header {
+    padding: 1rem 1.5rem;
+  }
+}
+
+/* ===== RESPONSIVE — MOBILE (≤480px) ===== */
+@media (max-width: 480px) {
+  .countries-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  .home {
+    padding: 1.5rem 1rem;
+  }
+
+  .header__title {
+    font-size: 0.9rem;
+  }
+}
