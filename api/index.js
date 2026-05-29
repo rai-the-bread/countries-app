@@ -6,7 +6,6 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Initialize Supabase client using environment variables
 const supabase = createClient(
   process.env.SUPABASE_URL,
   process.env.SUPABASE_ANON_KEY
@@ -25,7 +24,7 @@ app.get("/api/saved-countries", async (req, res) => {
   res.json(data);
 });
 
-// POST /api/saved-countries — save a new country
+// POST /api/saved-countries — save a country from the detail page
 app.post("/api/saved-countries", async (req, res) => {
   const { name, capital, population, region, flag_url, cca3 } = req.body;
 
@@ -67,15 +66,46 @@ app.get("/api/countries/:cca3/views", async (req, res) => {
   res.json({ view_count: data?.view_count || 0 });
 });
 
-// POST /api/countries/:cca3/views — increment view count (upsert)
+// POST /api/countries/:cca3/views — increment view count using a DB function
 app.post("/api/countries/:cca3/views", async (req, res) => {
-  const { cca3 } = req.params;
-
-  // If row exists, increment; if not, create it with count of 1
-  const { data, error } = await supabase.rpc("increment_view_count", { p_cca3: cca3 });
+  const { data, error } = await supabase.rpc("increment_view_count", {
+    p_cca3: req.params.cca3,
+  });
 
   if (error) return res.status(500).json({ error: error.message });
   res.json({ view_count: data });
+});
+
+// ── Profile ──────────────────────────────────────────────────────────────────
+
+// GET /api/profile — return the single profile row
+app.get("/api/profile", async (req, res) => {
+  const { data, error } = await supabase
+    .from("profiles")
+    .select("*")
+    .eq("id", 1)
+    .single();
+
+  // PGRST116 = no rows found, which is fine on first load
+  if (error && error.code !== "PGRST116") {
+    return res.status(500).json({ error: error.message });
+  }
+
+  res.json(data || {});
+});
+
+// POST /api/profile — upsert the single profile row
+app.post("/api/profile", async (req, res) => {
+  const { full_name, email, country, bio } = req.body;
+
+  const { data, error } = await supabase
+    .from("profiles")
+    .upsert({ id: 1, full_name, email, country, bio, updated_at: new Date() })
+    .select()
+    .single();
+
+  if (error) return res.status(500).json({ error: error.message });
+  res.json(data);
 });
 
 module.exports = app;

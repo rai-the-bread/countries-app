@@ -7,6 +7,7 @@ const localData = [
     capital: ["Berlin"],
     flags: { png: "https://flagcdn.com/w320/de.png", alt: "Flag of Germany" },
     cca3: "DEU",
+    borders: ["AUT", "BEL", "CZE", "DNK", "FRA", "LUX", "NLD", "POL", "CHE"],
   },
   {
     name: { common: "United States", official: "United States of America" },
@@ -15,6 +16,7 @@ const localData = [
     capital: ["Washington, D.C."],
     flags: { png: "https://flagcdn.com/w320/us.png", alt: "Flag of United States" },
     cca3: "USA",
+    borders: ["CAN", "MEX"],
   },
   {
     name: { common: "Brazil", official: "Federative Republic of Brazil" },
@@ -23,6 +25,7 @@ const localData = [
     capital: ["Brasília"],
     flags: { png: "https://flagcdn.com/w320/br.png", alt: "Flag of Brazil" },
     cca3: "BRA",
+    borders: ["ARG", "BOL", "COL", "GUY", "PRY", "PER", "SUR", "URY", "VEN"],
   },
   {
     name: { common: "Iceland", official: "Iceland" },
@@ -31,6 +34,7 @@ const localData = [
     capital: ["Reykjavík"],
     flags: { png: "https://flagcdn.com/w320/is.png", alt: "Flag of Iceland" },
     cca3: "ISL",
+    borders: [],
   },
   {
     name: { common: "Afghanistan", official: "Islamic Republic of Afghanistan" },
@@ -39,6 +43,7 @@ const localData = [
     capital: ["Kabul"],
     flags: { png: "https://flagcdn.com/w320/af.png", alt: "Flag of Afghanistan" },
     cca3: "AFG",
+    borders: ["CHN", "IRN", "PAK", "TJK", "TKM", "UZB"],
   },
   {
     name: { common: "Åland Islands", official: "Åland Islands" },
@@ -47,6 +52,7 @@ const localData = [
     capital: ["Mariehamn"],
     flags: { png: "https://flagcdn.com/w320/ax.png", alt: "Flag of Åland Islands" },
     cca3: "ALA",
+    borders: [],
   },
   {
     name: { common: "Albania", official: "Republic of Albania" },
@@ -55,6 +61,7 @@ const localData = [
     capital: ["Tirana"],
     flags: { png: "https://flagcdn.com/w320/al.png", alt: "Flag of Albania" },
     cca3: "ALB",
+    borders: ["GRC", "MKD", "MNE", "SRB", "UNK"],
   },
   {
     name: { common: "Algeria", official: "People's Democratic Republic of Algeria" },
@@ -63,6 +70,7 @@ const localData = [
     capital: ["Algiers"],
     flags: { png: "https://flagcdn.com/w320/dz.png", alt: "Flag of Algeria" },
     cca3: "DZA",
+    borders: ["LBY", "MLI", "MRT", "MAR", "NER", "TUN", "ESH"],
   },
   {
     name: { common: "American Samoa", official: "American Samoa" },
@@ -71,6 +79,7 @@ const localData = [
     capital: ["Pago Pago"],
     flags: { png: "https://flagcdn.com/w320/as.png", alt: "Flag of American Samoa" },
     cca3: "ASM",
+    borders: [],
   },
   {
     name: { common: "Andorra", official: "Principality of Andorra" },
@@ -79,6 +88,7 @@ const localData = [
     capital: ["Andorra la Vella"],
     flags: { png: "https://flagcdn.com/w320/ad.png", alt: "Flag of Andorra" },
     cca3: "AND",
+    borders: ["FRA", "ESP"],
   },
   {
     name: { common: "Angola", official: "Republic of Angola" },
@@ -87,6 +97,7 @@ const localData = [
     capital: ["Luanda"],
     flags: { png: "https://flagcdn.com/w320/ao.png", alt: "Flag of Angola" },
     cca3: "AGO",
+    borders: ["COG", "COD", "NAM", "ZMB"],
   },
   {
     name: { common: "Anguilla", official: "Anguilla" },
@@ -95,6 +106,7 @@ const localData = [
     capital: ["The Valley"],
     flags: { png: "https://flagcdn.com/w320/ai.png", alt: "Flag of Anguilla" },
     cca3: "AIA",
+    borders: [],
   },
   {
     name: { common: "Antarctica", official: "Antarctica" },
@@ -103,6 +115,7 @@ const localData = [
     capital: [],
     flags: { png: "https://flagcdn.com/w320/aq.png", alt: "Flag of Antarctica" },
     cca3: "ATA",
+    borders: [],
   },
   {
     name: { common: "Antigua and Barbuda", official: "Antigua and Barbuda" },
@@ -111,6 +124,7 @@ const localData = [
     capital: ["Saint John's"],
     flags: { png: "https://flagcdn.com/w320/ag.png", alt: "Flag of Antigua and Barbuda" },
     cca3: "ATG",
+    borders: [],
   },
   {
     name: { common: "Argentina", official: "Argentine Republic" },
@@ -119,6 +133,7 @@ const localData = [
     capital: ["Buenos Aires"],
     flags: { png: "https://flagcdn.com/w320/ar.png", alt: "Flag of Argentina" },
     cca3: "ARG",
+    borders: ["BOL", "BRA", "CHL", "PRY", "URY"],
   },
   {
     name: { common: "Armenia", official: "Republic of Armenia" },
@@ -127,6 +142,7 @@ const localData = [
     capital: ["Yerevan"],
     flags: { png: "https://flagcdn.com/w320/am.png", alt: "Flag of Armenia" },
     cca3: "ARM",
+    borders: ["AZE", "GEO", "IRN", "TUR"],
   },
   {
     name: { common: "Aruba", official: "Aruba" },
@@ -135,6 +151,7 @@ const localData = [
     capital: ["Oranjestad"],
     flags: { png: "https://flagcdn.com/w320/aw.png", alt: "Flag of Aruba" },
     cca3: "ABW",
+    borders: [],
   },
   {
     name: { common: "Australia", official: "Commonwealth of Australia" },
@@ -143,6 +160,7 @@ const localData = [
     capital: ["Canberra"],
     flags: { png: "https://flagcdn.com/w320/au.png", alt: "Flag of Australia" },
     cca3: "AUS",
+    borders: [],
   },
   {
     name: { common: "Austria", official: "Republic of Austria" },
@@ -151,6 +169,7 @@ const localData = [
     capital: ["Vienna"],
     flags: { png: "https://flagcdn.com/w320/at.png", alt: "Flag of Austria" },
     cca3: "AUT",
+    borders: ["CZE", "DEU", "HUN", "ITA", "LIE", "SVK", "SVN", "CHE"],
   },
   {
     name: { common: "Azerbaijan", official: "Republic of Azerbaijan" },
@@ -159,6 +178,7 @@ const localData = [
     capital: ["Baku"],
     flags: { png: "https://flagcdn.com/w320/az.png", alt: "Flag of Azerbaijan" },
     cca3: "AZE",
+    borders: ["ARM", "GEO", "IRN", "RUS", "TUR"],
   },
   {
     name: { common: "Bahamas", official: "Commonwealth of the Bahamas" },
@@ -167,6 +187,7 @@ const localData = [
     capital: ["Nassau"],
     flags: { png: "https://flagcdn.com/w320/bs.png", alt: "Flag of Bahamas" },
     cca3: "BHS",
+    borders: [],
   },
   {
     name: { common: "Bahrain", official: "Kingdom of Bahrain" },
@@ -175,6 +196,7 @@ const localData = [
     capital: ["Manama"],
     flags: { png: "https://flagcdn.com/w320/bh.png", alt: "Flag of Bahrain" },
     cca3: "BHR",
+    borders: [],
   },
   {
     name: { common: "Bangladesh", official: "People's Republic of Bangladesh" },
@@ -183,6 +205,7 @@ const localData = [
     capital: ["Dhaka"],
     flags: { png: "https://flagcdn.com/w320/bd.png", alt: "Flag of Bangladesh" },
     cca3: "BGD",
+    borders: ["IND", "MMR"],
   },
   {
     name: { common: "Barbados", official: "Barbados" },
@@ -191,6 +214,7 @@ const localData = [
     capital: ["Bridgetown"],
     flags: { png: "https://flagcdn.com/w320/bb.png", alt: "Flag of Barbados" },
     cca3: "BRB",
+    borders: [],
   },
   {
     name: { common: "Belarus", official: "Republic of Belarus" },
@@ -199,6 +223,7 @@ const localData = [
     capital: ["Minsk"],
     flags: { png: "https://flagcdn.com/w320/by.png", alt: "Flag of Belarus" },
     cca3: "BLR",
+    borders: ["LVA", "LTU", "POL", "RUS", "UKR"],
   },
   {
     name: { common: "Belgium", official: "Kingdom of Belgium" },
@@ -207,6 +232,7 @@ const localData = [
     capital: ["Brussels"],
     flags: { png: "https://flagcdn.com/w320/be.png", alt: "Flag of Belgium" },
     cca3: "BEL",
+    borders: ["FRA", "DEU", "LUX", "NLD"],
   },
   {
     name: { common: "Belize", official: "Belize" },
@@ -215,6 +241,7 @@ const localData = [
     capital: ["Belmopan"],
     flags: { png: "https://flagcdn.com/w320/bz.png", alt: "Flag of Belize" },
     cca3: "BLZ",
+    borders: ["GTM", "MEX"],
   },
   {
     name: { common: "Benin", official: "Republic of Benin" },
@@ -223,6 +250,7 @@ const localData = [
     capital: ["Porto-Novo"],
     flags: { png: "https://flagcdn.com/w320/bj.png", alt: "Flag of Benin" },
     cca3: "BEN",
+    borders: ["BFA", "NER", "NGA", "TGO"],
   },
   {
     name: { common: "Bermuda", official: "Bermuda" },
@@ -231,6 +259,7 @@ const localData = [
     capital: ["Hamilton"],
     flags: { png: "https://flagcdn.com/w320/bm.png", alt: "Flag of Bermuda" },
     cca3: "BMU",
+    borders: [],
   },
   {
     name: { common: "Bhutan", official: "Kingdom of Bhutan" },
@@ -239,6 +268,7 @@ const localData = [
     capital: ["Thimphu"],
     flags: { png: "https://flagcdn.com/w320/bt.png", alt: "Flag of Bhutan" },
     cca3: "BTN",
+    borders: ["CHN", "IND"],
   },
   {
     name: { common: "Bolivia", official: "Plurinational State of Bolivia" },
@@ -247,6 +277,7 @@ const localData = [
     capital: ["Sucre"],
     flags: { png: "https://flagcdn.com/w320/bo.png", alt: "Flag of Bolivia" },
     cca3: "BOL",
+    borders: ["ARG", "BRA", "CHL", "PRY", "PER"],
   },
   {
     name: { common: "Bosnia and Herzegovina", official: "Bosnia and Herzegovina" },
@@ -255,6 +286,7 @@ const localData = [
     capital: ["Sarajevo"],
     flags: { png: "https://flagcdn.com/w320/ba.png", alt: "Flag of Bosnia and Herzegovina" },
     cca3: "BIH",
+    borders: ["HRV", "MNE", "SRB"],
   },
   {
     name: { common: "Botswana", official: "Republic of Botswana" },
@@ -263,6 +295,7 @@ const localData = [
     capital: ["Gaborone"],
     flags: { png: "https://flagcdn.com/w320/bw.png", alt: "Flag of Botswana" },
     cca3: "BWA",
+    borders: ["ZWE", "NAM", "ZAF", "ZMB"],
   },
   {
     name: { common: "Bouvet Island", official: "Bouvet Island" },
@@ -271,6 +304,7 @@ const localData = [
     capital: [],
     flags: { png: "https://flagcdn.com/w320/bv.png", alt: "Flag of Bouvet Island" },
     cca3: "BVT",
+    borders: [],
   },
   {
     name: { common: "British Indian Ocean Territory", official: "British Indian Ocean Territory" },
@@ -279,6 +313,7 @@ const localData = [
     capital: ["Diego Garcia"],
     flags: { png: "https://flagcdn.com/w320/io.png", alt: "Flag of British Indian Ocean Territory" },
     cca3: "IOT",
+    borders: [],
   },
   {
     name: { common: "British Virgin Islands", official: "Virgin Islands" },
@@ -287,6 +322,7 @@ const localData = [
     capital: ["Road Town"],
     flags: { png: "https://flagcdn.com/w320/vg.png", alt: "Flag of British Virgin Islands" },
     cca3: "VGB",
+    borders: [],
   },
   {
     name: { common: "Brunei", official: "Nation of Brunei, Abode of Peace" },
@@ -295,6 +331,7 @@ const localData = [
     capital: ["Bandar Seri Begawan"],
     flags: { png: "https://flagcdn.com/w320/bn.png", alt: "Flag of Brunei" },
     cca3: "BRN",
+    borders: ["MYS"],
   },
   {
     name: { common: "Bulgaria", official: "Republic of Bulgaria" },
@@ -303,6 +340,7 @@ const localData = [
     capital: ["Sofia"],
     flags: { png: "https://flagcdn.com/w320/bg.png", alt: "Flag of Bulgaria" },
     cca3: "BGR",
+    borders: ["GRC", "MKD", "ROU", "SRB", "TUR"],
   },
   {
     name: { common: "Burkina Faso", official: "Burkina Faso" },
@@ -311,6 +349,7 @@ const localData = [
     capital: ["Ouagadougou"],
     flags: { png: "https://flagcdn.com/w320/bf.png", alt: "Flag of Burkina Faso" },
     cca3: "BFA",
+    borders: ["BEN", "CIV", "GHA", "MLI", "NER", "TGO"],
   },
   {
     name: { common: "Burundi", official: "Republic of Burundi" },
@@ -319,6 +358,7 @@ const localData = [
     capital: ["Gitega"],
     flags: { png: "https://flagcdn.com/w320/bi.png", alt: "Flag of Burundi" },
     cca3: "BDI",
+    borders: ["COD", "RWA", "TZA"],
   },
   {
     name: { common: "Cambodia", official: "Kingdom of Cambodia" },
@@ -327,6 +367,7 @@ const localData = [
     capital: ["Phnom Penh"],
     flags: { png: "https://flagcdn.com/w320/kh.png", alt: "Flag of Cambodia" },
     cca3: "KHM",
+    borders: ["LAO", "THA", "VNM"],
   },
   {
     name: { common: "Cameroon", official: "Republic of Cameroon" },
@@ -335,6 +376,7 @@ const localData = [
     capital: ["Yaoundé"],
     flags: { png: "https://flagcdn.com/w320/cm.png", alt: "Flag of Cameroon" },
     cca3: "CMR",
+    borders: ["CAF", "TCD", "COG", "GNQ", "GAB", "NGA"],
   },
   {
     name: { common: "Canada", official: "Canada" },
@@ -343,6 +385,7 @@ const localData = [
     capital: ["Ottawa"],
     flags: { png: "https://flagcdn.com/w320/ca.png", alt: "Flag of Canada" },
     cca3: "CAN",
+    borders: ["USA"],
   },
   {
     name: { common: "Cape Verde", official: "Republic of Cabo Verde" },
@@ -351,6 +394,7 @@ const localData = [
     capital: ["Praia"],
     flags: { png: "https://flagcdn.com/w320/cv.png", alt: "Flag of Cape Verde" },
     cca3: "CPV",
+    borders: [],
   },
   {
     name: { common: "Caribbean Netherlands", official: "Bonaire, Sint Eustatius and Saba" },
@@ -359,6 +403,7 @@ const localData = [
     capital: ["Kralendijk"],
     flags: { png: "https://flagcdn.com/w320/bq.png", alt: "Flag of Caribbean Netherlands" },
     cca3: "BES",
+    borders: [],
   },
   {
     name: { common: "Cayman Islands", official: "Cayman Islands" },
@@ -367,6 +412,7 @@ const localData = [
     capital: ["George Town"],
     flags: { png: "https://flagcdn.com/w320/ky.png", alt: "Flag of Cayman Islands" },
     cca3: "CYM",
+    borders: [],
   },
   {
     name: { common: "Central African Republic", official: "Central African Republic" },
@@ -375,6 +421,7 @@ const localData = [
     capital: ["Bangui"],
     flags: { png: "https://flagcdn.com/w320/cf.png", alt: "Flag of Central African Republic" },
     cca3: "CAF",
+    borders: ["CMR", "TCD", "COD", "COG", "SSD", "SDN"],
   },
   {
     name: { common: "Chad", official: "Republic of Chad" },
@@ -383,6 +430,7 @@ const localData = [
     capital: ["N'Djamena"],
     flags: { png: "https://flagcdn.com/w320/td.png", alt: "Flag of Chad" },
     cca3: "TCD",
+    borders: ["CMR", "CAF", "LBY", "NER", "NGA", "SDN"],
   },
   {
     name: { common: "Chile", official: "Republic of Chile" },
@@ -391,6 +439,7 @@ const localData = [
     capital: ["Santiago"],
     flags: { png: "https://flagcdn.com/w320/cl.png", alt: "Flag of Chile" },
     cca3: "CHL",
+    borders: ["ARG", "BOL", "PER"],
   },
   {
     name: { common: "China", official: "People's Republic of China" },
@@ -399,6 +448,7 @@ const localData = [
     capital: ["Beijing"],
     flags: { png: "https://flagcdn.com/w320/cn.png", alt: "Flag of China" },
     cca3: "CHN",
+    borders: ["AFG", "BTN", "MMR", "IND", "KAZ", "PRK", "KGZ", "LAO", "MNG", "PAK", "RUS", "TJK", "VNM"],
   },
   {
     name: { common: "Christmas Island", official: "Territory of Christmas Island" },
@@ -407,6 +457,7 @@ const localData = [
     capital: ["Flying Fish Cove"],
     flags: { png: "https://flagcdn.com/w320/cx.png", alt: "Flag of Christmas Island" },
     cca3: "CXR",
+    borders: [],
   },
 ];
 

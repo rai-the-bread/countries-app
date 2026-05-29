@@ -2,23 +2,16 @@ import { useEffect, useState } from "react";
 
 const API_URL = import.meta.env.VITE_API_URL || "";
 
-// Displays a form to save a country and lists all previously saved countries
 function SavedCountries() {
   const [savedCountries, setSavedCountries] = useState([]);
-  const [formData, setFormData] = useState({
-    name: "",
-    capital: "",
-    population: "",
-    region: "",
-    flag_url: "",
-    cca3: "",
-  });
-  const [loading, setLoading] = useState(true);
+  const [loadingCountries, setLoadingCountries] = useState(true);
+  const [profile, setProfile] = useState({ full_name: "", email: "", country: "", bio: "" });
+  const [profileSaved, setProfileSaved] = useState(false);
   const [error, setError] = useState(null);
 
-  // Load saved countries when the page mounts
   useEffect(() => {
     fetchSavedCountries();
+    fetchProfile();
   }, []);
 
   async function fetchSavedCountries() {
@@ -29,37 +22,17 @@ function SavedCountries() {
     } catch (err) {
       setError("Failed to load saved countries.");
     } finally {
-      setLoading(false);
+      setLoadingCountries(false);
     }
   }
 
-  function handleChange(e) {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  }
-
-  async function handleSubmit(e) {
-    e.preventDefault();
-    setError(null);
-
+  async function fetchProfile() {
     try {
-      const res = await fetch(`${API_URL}/api/saved-countries`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...formData,
-          population: parseInt(formData.population, 10) || 0,
-        }),
-      });
-
-      if (!res.ok) throw new Error("Failed to save country.");
-
-      const newCountry = await res.json();
-      setSavedCountries([newCountry, ...savedCountries]);
-
-      // Reset form after successful save
-      setFormData({ name: "", capital: "", population: "", region: "", flag_url: "", cca3: "" });
+      const res = await fetch(`${API_URL}/api/profile`);
+      const data = await res.json();
+      if (data.full_name) setProfile(data);
     } catch (err) {
-      setError(err.message);
+      console.error("Failed to load profile:", err);
     }
   }
 
@@ -68,71 +41,123 @@ function SavedCountries() {
       await fetch(`${API_URL}/api/saved-countries/${id}`, { method: "DELETE" });
       setSavedCountries(savedCountries.filter((c) => c.id !== id));
     } catch (err) {
-      setError("Failed to delete country.");
+      setError("Failed to remove country.");
     }
   }
 
+  function handleProfileChange(e) {
+    setProfile({ ...profile, [e.target.name]: e.target.value });
+    setProfileSaved(false);
+  }
+
+  async function handleProfileSubmit(e) {
+    e.preventDefault();
+    try {
+      await fetch(`${API_URL}/api/profile`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(profile),
+      });
+      setProfileSaved(true);
+    } catch (err) {
+      setError("Failed to save profile.");
+    }
+  }
+
+  const greeting = profile.full_name
+    ? `Welcome back, ${profile.full_name}!`
+    : "Welcome back, User!";
+
   return (
     <main className="saved-countries">
-      <h1 className="saved-countries__title">Saved Countries</h1>
 
-      {/* Form to manually save a country */}
-      <form className="saved-countries__form" onSubmit={handleSubmit}>
-        <h2>Add a Country</h2>
+      {/* Saved countries grid */}
+      <h1 className="saved-countries__title">My Saved Countries</h1>
 
-        <div className="form-group">
-          <label htmlFor="name">Country Name</label>
-          <input id="name" name="name" value={formData.name} onChange={handleChange} required />
-        </div>
+      {error && <p className="form-error">{error}</p>}
 
-        <div className="form-group">
-          <label htmlFor="capital">Capital</label>
-          <input id="capital" name="capital" value={formData.capital} onChange={handleChange} />
-        </div>
+      {loadingCountries && <p>Loading...</p>}
 
-        <div className="form-group">
-          <label htmlFor="population">Population</label>
-          <input id="population" name="population" type="number" value={formData.population} onChange={handleChange} />
-        </div>
+      {!loadingCountries && savedCountries.length === 0 && (
+        <p className="saved-countries__empty">
+          No countries saved yet. Click a country and hit "Save"!
+        </p>
+      )}
 
-        <div className="form-group">
-          <label htmlFor="region">Region</label>
-          <input id="region" name="region" value={formData.region} onChange={handleChange} />
-        </div>
-
-        <div className="form-group">
-          <label htmlFor="flag_url">Flag Image URL</label>
-          <input id="flag_url" name="flag_url" value={formData.flag_url} onChange={handleChange} placeholder="https://..." />
-        </div>
-
-        <div className="form-group">
-          <label htmlFor="cca3">Country Code (3 letters)</label>
-          <input id="cca3" name="cca3" value={formData.cca3} onChange={handleChange} maxLength={3} placeholder="e.g. USA" />
-        </div>
-
-        {error && <p className="form-error">{error}</p>}
-
-        <button type="submit" className="form-submit">Save Country</button>
-      </form>
-
-      {/* List of saved countries */}
-      <section className="saved-countries__list">
-        <h2>Your Saved Countries</h2>
-        {loading && <p>Loading...</p>}
-        {!loading && savedCountries.length === 0 && <p>No countries saved yet.</p>}
+      <div className="saved-countries__grid">
         {savedCountries.map((country) => (
-          <div key={country.id} className="saved-country-item">
+          <div key={country.id} className="saved-country-card">
             {country.flag_url && (
-              <img src={country.flag_url} alt={`Flag of ${country.name}`} className="saved-country-item__flag" />
+              <img
+                src={country.flag_url}
+                alt={`Flag of ${country.name}`}
+                className="saved-country-card__flag"
+              />
             )}
-            <div className="saved-country-item__info">
-              <h3>{country.name}</h3>
-              <p>{country.region} {country.capital ? `· ${country.capital}` : ""}</p>
+            <div className="saved-country-card__info">
+              <h3 className="saved-country-card__name">{country.name}</h3>
+              <p className="saved-country-card__detail">
+                <span className="country-card__label">Population: </span>
+                {country.population?.toLocaleString()}
+              </p>
+              <p className="saved-country-card__detail">
+                <span className="country-card__label">Region: </span>
+                {country.region}
+              </p>
+              <p className="saved-country-card__detail">
+                <span className="country-card__label">Capital: </span>
+                {country.capital || "N/A"}
+              </p>
             </div>
-            <button className="delete-button" onClick={() => handleDelete(country.id)}>Remove</button>
+            <button className="delete-button" onClick={() => handleDelete(country.id)}>
+              ✕
+            </button>
           </div>
         ))}
+      </div>
+
+      {/* Profile form */}
+      <h2 className="saved-countries__greeting">{greeting}</h2>
+
+      <section className="profile-section">
+        <h3 className="profile-section__title">My Profile</h3>
+        <form className="profile-form" onSubmit={handleProfileSubmit}>
+          <input
+            className="profile-form__input"
+            name="full_name"
+            placeholder="Full Name"
+            value={profile.full_name}
+            onChange={handleProfileChange}
+          />
+          <input
+            className="profile-form__input"
+            name="email"
+            type="email"
+            placeholder="Email"
+            value={profile.email}
+            onChange={handleProfileChange}
+          />
+          <input
+            className="profile-form__input"
+            name="country"
+            placeholder="Country"
+            value={profile.country}
+            onChange={handleProfileChange}
+          />
+          <textarea
+            className="profile-form__textarea"
+            name="bio"
+            placeholder="Bio"
+            value={profile.bio}
+            onChange={handleProfileChange}
+            rows={4}
+          />
+          <button type="submit" className="form-submit">
+            {profileSaved ? "Saved!" : "Submit"}
+          </button>
+        </form>
       </section>
+
     </main>
   );
 }
