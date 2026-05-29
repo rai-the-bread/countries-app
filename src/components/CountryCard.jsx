@@ -1,11 +1,17 @@
-// Displays data for a single country: flag, name, population, region, and capital
+import { useNavigate } from "react-router";
+
+// Displays data for a single country — clicking navigates to the detail page
 function CountryCard({ country }) {
-  // Format large population numbers with commas (e.g. 1,000,000)
+  const navigate = useNavigate();
   const formattedPopulation = country.population.toLocaleString();
   const capital = country.capital.length > 0 ? country.capital[0] : "N/A";
 
+  function handleClick() {
+    navigate(`/country/${country.cca3}`);
+  }
+
   return (
-    <div className="country-card">
+    <div className="country-card" onClick={handleClick}>
       <img
         className="country-card__flag"
         src={country.flags.png}
